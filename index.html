@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CAREFLE｜キャリフレ</title>
+<meta name="description" content="「このままでいいのかな」と思ったとき、自分のこれからを考える場所。キャリフレのサービス、セッション、note、Podcast、SNSをご案内します。">
+
+<!-- favicon（キャリフレ本体LPと同じクマのアイコン。差し替えたら ?v= を上げること） -->
+<link rel="icon" href="images/favicon.png?v=3" type="image/png">
+<link rel="apple-touch-icon" href="images/favicon.png?v=3">
+
+<!-- OGP（Instagram・XのプロフィールリンクやLINEでの共有プレビュー用）
+     ※ og:url / og:image は、このプロジェクトの本番ドメインが決まってから絶対URLに直すこと
+     （相対パスのままだとSNS側のクローラーが読めないことがある） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAREFLE｜キャリフレ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="CAREFLE｜キャリフレ">
+<meta property="og:description" content="「このままでいいのかな」と思ったとき、自分のこれからを考える場所。キャリフレのサービス、セッション、note、Podcastをご案内します。">
+<meta property="og:image" content="images/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAREFLE｜キャリフレ">
+<meta name="twitter:description" content="「このままでいいのかな」と思ったとき、自分のこれからを考える場所。">
+<meta name="twitter:image" content="images/ogp.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#123138;
+  --teal-deep:#1a6070;   /* メインティール */
+  --teal:#3196aa;        /* 明るいティール */
+  --accent:#cf8a52;      /* アクセントオレンジ */
+  --bg:#f9fcfd;
+  --band:#eef6f8;        /* セクションの地色（本文より一段濃い水色） */
+  --card:#ffffff;
+  --rule:#e2edf0;
+  --text:#233c41;
+  --muted:#63797d;
+  --maxw:720px;
+  --mincho:"Shippori Mincho B1", serif;
+  --gothic:"Zen Kaku Gothic New", sans-serif;
+  --shadow-sm:0 2px 10px rgba(18,49,56,.05);
+  --shadow-md:0 10px 30px rgba(18,49,56,.07);
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--gothic);font-size:16px;line-height:1.9;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+h1,h2,h3{font-family:var(--mincho);margin:0;}
+
+/* ふわっと出す用（reduced-motionは無効化） */
+.fade{opacity:0;transform:translateY(10px);transition:opacity .7s ease, transform .7s ease;}
+.fade.is-in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none;}}
+
+/* ---------- 全体の背景装飾（薄い水彩の丸みだけ） ---------- */
+.bg-deco{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.bg-deco span{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;}
+.bg-deco .b1{width:340px;height:340px;top:-120px;right:-110px;background:radial-gradient(circle at 30% 30%,rgba(49,150,170,.14),rgba(49,150,170,0) 70%);}
+.bg-deco .b2{width:300px;height:300px;top:640px;left:-140px;background:radial-gradient(circle at 60% 40%,rgba(207,138,82,.10),rgba(207,138,82,0) 70%);}
+.bg-deco .b3{width:420px;height:420px;bottom:-180px;right:-160px;background:radial-gradient(circle at 50% 50%,rgba(26,96,112,.08),rgba(26,96,112,0) 70%);}
+
+.page{max-width:var(--maxw);margin:0 auto;padding:0 20px 0;}
+
+/* ---------- header ---------- */
+.topbar{padding:22px 0 4px;}
+.topbar__in{max-width:var(--maxw);margin:0 auto;padding:0 20px;display:flex;justify-content:center;}
+.topbar__logo{height:30px;width:auto;}
+
+/* ---------- hero ---------- */
+/* 見出し＋リードを左カラム、女性＋もやくまのイラストを右カラムに（参考画像どおり横並び） */
+.hero{padding:28px 0 8px;position:relative;}
+.hero__row{display:flex;align-items:center;gap:14px;}
+.hero__copy{flex:1;min-width:0;}
+.hero h1{
+  font-weight:700;font-size:clamp(19px,5.6vw,28px);line-height:1.5;
+  letter-spacing:.02em;color:var(--ink);text-align:left;margin:0 0 14px;
+}
+.hero h1 .accent{color:var(--teal);}
+.hero__lead{
+  text-align:left;font-size:13.5px;line-height:1.9;color:var(--muted);margin:0;
+}
+/* もやくまが隣にちょこんといる、女性のイラスト。主役はあくまで人物側 */
+.hero__art{flex:0 0 38%;max-width:190px;}
+.hero__art img{width:100%;height:auto;display:block;}
+@media (min-width:520px){
+  .hero__row{gap:24px;}
+  .hero__art{max-width:230px;}
+  .hero h1{font-size:clamp(28px,4.4vw,36px);}
+  .hero__lead{font-size:14.5px;}
+}
+
+/* ---------- 汎用: セクションの上に置く小さいラベル見出し ---------- */
+.divider{display:flex;align-items:center;gap:14px;margin:52px 0 22px;}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--rule);}
+.divider span{
+  font-family:var(--mincho);font-size:14.5px;color:var(--teal-deep);white-space:nowrap;
+  letter-spacing:.03em;
+}
+
+/* ---------- card 共通 ---------- */
+.card{
+  background:var(--card);border-radius:22px;box-shadow:var(--shadow-sm);
+  padding:26px 24px;position:relative;overflow:hidden;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.tag{
+  display:inline-flex;align-items:center;gap:.4em;font-family:var(--gothic);
+  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--teal-deep);
+  background:var(--band);padding:6px 13px;border-radius:100px;margin:0 0 14px;
+}
+.card h2,.card h3{color:var(--ink);}
+.card p{margin:0 0 20px;color:var(--muted);font-size:14.5px;line-height:1.9;}
+
+/* ---------- ① メインサービスカード（最優先・最大） ---------- */
+.card--primary{
+  padding:34px 26px 30px;border-radius:26px;
+  box-shadow:var(--shadow-md);border:1px solid rgba(26,96,112,.06);
+}
+.card--primary .tag{background:#e4f2f4;}
+.card--primary h2{font-size:24px;font-weight:700;margin:0 0 10px;}
+.card--primary p{font-size:15px;margin:0 0 26px;}
+.card--primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(18,49,56,.10);}
+.card--primary:active{transform:scale(.99);}
+.card--primary .card__deco{position:absolute;right:16px;top:16px;width:54px;height:auto;}
+
+/* ---------- ② セッションカード（準優先） ---------- */
+.card--session{border:1px solid var(--rule);}
+.card--session:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.card__copy{min-width:0;flex:1;}
+.card__copy h2{font-size:20px;line-height:1.55;margin:0 0 8px;}
+.card__copy p{margin-bottom:0;}
+.card__art{flex-shrink:0;width:100px;height:auto;margin-top:2px;}
+@media (min-width:400px){.card__art{width:118px;}}
+.card__actions{display:flex;flex-direction:column;gap:10px;margin-top:22px;}
+@media (min-width:460px){.card__actions{flex-direction:row;}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:var(--gothic);font-weight:700;font-size:15px;letter-spacing:.03em;
+  padding:15px 22px;border-radius:100px;text-decoration:none;border:1.5px solid transparent;
+  transition:transform .18s ease, background-color .2s ease, box-shadow .2s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97);}
+.btn--primary{background:var(--teal-deep);color:#fff;width:100%;box-shadow:0 8px 18px rgba(26,96,112,.22);}
+.btn--primary:hover{background:#154f5c;}
+.btn--fill{background:var(--teal-deep);color:#fff;flex:1;}
+.btn--fill:hover{background:#154f5c;}
+.btn--outline{background:#fff;color:var(--teal-deep);border-color:var(--teal-deep);flex:1;}
+.btn--outline:hover{background:var(--band);}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+
+/* リンク先アイコン(→)は文字と同じ太さで小さく */
+.arrow{font-weight:700;}
+
+/* ---------- ④ もっと知る ---------- */
+.more{margin-top:52px;}
+.more__h{
+  font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--muted);
+  text-align:center;margin:0 0 20px;font-family:var(--gothic);
+}
+.more__grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media (min-width:560px){.more__grid{grid-template-columns:1fr 1fr;}}
+.card--sm{
+  display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--rule);
+  padding:20px;border-radius:20px;
+}
+.card--sm:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.card-sm__copy{min-width:0;flex:1;}
+.card--sm h3{font-size:19px;margin:0 0 8px;}
+.card--sm p{font-size:13.5px;margin:0 0 16px;}
+.card-sm__art{flex-shrink:0;width:78px;height:auto;}
+.btn--text{
+  display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:13.5px;
+  color:var(--teal-deep);letter-spacing:.02em;
+}
+.card--accent .tag{background:#faf0e6;color:var(--accent);}
+.card--accent .btn--text{color:var(--accent);}
+
+/* ---------- ⑤ SNS ---------- */
+.follow{margin-top:56px;text-align:center;}
+.follow__h{
+  font-family:var(--mincho);font-size:15px;letter-spacing:.1em;color:var(--muted);margin:0 0 18px;
+}
+.follow__row{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto;}
+@media (min-width:460px){.follow__row{flex-direction:row;}}
+.pill{
+  display:flex;align-items:center;gap:12px;background:var(--band);
+  border:1px solid rgba(26,96,112,.14);box-shadow:var(--shadow-sm);
+  border-radius:100px;padding:8px 20px 8px 8px;text-decoration:none;flex:1;
+  transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.pill:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);background:#e4f2f4;}
+.pill__icon{
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:36px;height:36px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 5px rgba(18,49,56,.10);
+}
+.pill__icon svg{width:18px;height:18px;color:var(--teal-deep);}
+.pill__name{font-size:13px;font-weight:700;color:var(--text);line-height:1.4;}
+.pill__id{display:block;font-size:11.5px;color:var(--muted);font-weight:400;}
+
+/* ---------- footer ---------- */
+.footer{margin-top:70px;position:relative;padding:46px 20px 40px;text-align:center;overflow:hidden;}
+.footer__wave{position:absolute;top:0;left:0;width:100%;height:auto;z-index:-1;}
+.footer__leaf{position:absolute;width:46px;opacity:.5;}
+.footer__leaf--l{left:6%;bottom:18px;transform:rotate(-8deg);}
+.footer__leaf--r{right:6%;bottom:10px;transform:rotate(14deg) scaleX(-1);}
+.footer__brand{font-family:var(--mincho);font-size:16px;letter-spacing:.06em;color:var(--ink);margin:0 0 6px;}
+.footer__tag{font-size:13px;color:var(--teal-deep);margin:0 0 14px;}
+.footer__org{font-size:11.5px;color:var(--muted);margin:0;}
+</style>
+</head>
+<body>
+
+<div class="bg-deco" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <img class="topbar__logo" src="images/logo-lockup.png" alt="CAREFLE キャリフレ">
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ① ファーストビュー -->
+  <section class="hero">
+    <div class="hero__row">
+      <div class="hero__copy">
+        <h1 class="fade">自分のこれからを、<br>自分で<span class="accent">決められる</span><br>ように。</h1>
+        <p class="hero__lead fade">「このままでいいのかな」と思ったとき、少し立ち止まって、自分のことを考える場所。</p>
+      </div>
+      <div class="hero__art fade">
+        <img src="images/hero-woman-moyakuma.png" alt="マグカップを持って少し立ち止まる女性と、隣で丸くなるもやくま" width="680" height="510" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- ② メインサービス（最優先） -->
+  <section class="card card--primary fade">
+    <span class="tag">🌱 サービス</span>
+    <h2>キャリフレをはじめる</h2>
+    <p>働く軸を育てるキャリアリフレクション</p>
+    <a class="btn btn--primary" href="https://www.carefle.jp/">サービスを見る <span class="arrow">→</span></a>
+    <img class="card__deco" src="images/icon-sprout.png" alt="" aria-hidden="true" width="260" height="260">
+  </section>
+
+  <!-- ③ セッション -->
+  <div class="divider fade"><span>ひとりで整理するのが難しいときは</span></div>
+
+  <section class="card card--session fade">
+    <div class="card__top">
+      <div class="card__copy">
+        <span class="tag">💬 セッション</span>
+        <h2>キャリフレセッション</h2>
+        <p>約60分の対話で、<br>「このままでいいのかな」を整理します。</p>
+      </div>
+      <img class="card__art" src="images/icon-chairs.png" alt="" aria-hidden="true" width="260" height="195">
+    </div>
+    <div class="card__actions">
+      <a class="btn btn--outline" href="https://risakosaji-carefle-session-lp.vercel.app/">詳しく見る <span class="arrow">→</span></a>
+      <a class="btn btn--fill" href="https://lin.ee/5PS1IQK">LINEで相談する <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- ④ もっと知る -->
+  <section class="more">
+    <h2 class="more__h fade">もっと知る</h2>
+    <div class="more__grid">
+      <a class="card card--sm fade" href="https://note.com/brave_mango3911">
+        <div class="card-sm__copy">
+          <span class="tag">📖 読む</span>
+          <h3>note</h3>
+          <p>毎週、自分のこれからを<br>考える問いを届けます。</p>
+          <span class="btn--text">記事を読む <span class="arrow">→</span></span>
+        </div>
+        <img class="card-sm__art" src="images/icon-notebook.png" alt="" aria-hidden="true" width="220" height="165">
+      </a>
+      <a class="card card--sm card--accent fade" href="https://open.spotify.com/show/033XGdRDa5NvfkOb83tkXx">
+        <div class="card-sm__copy">
+          <span class="tag">🎧 聴く</span>
+          <h3>キャリフレRadio</h3>
+          <p>働くことやキャリアを、<br>耳からゆっくり考える。</p>
+          <span class="btn--text">Podcastを聴く <span class="arrow">→</span></span>
+        </div>
+        <img class="card-sm__art" src="images/icon-headphones.png" alt="" aria-hidden="true" width="220" height="165">
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑤ SNS -->
+  <section class="follow">
+    <h2 class="follow__h fade">Follow CAREFLE</h2>
+    <div class="follow__row fade">
+      <a class="pill" href="https://www.instagram.com/carefle_official/">
+        <span class="pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg></span>
+        <span class="pill__name">Instagram<span class="pill__id">@carefle_official</span></span>
+      </a>
+      <a class="pill" href="https://x.com/care_fle">
+        <span class="pill__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 3h3l-7.4 8.5L22.5 21h-6.7l-5.2-6.6L4.7 21H1.7l7.9-9.1L1.2 3h6.9l4.7 6.1L18.3 3Zm-1.2 16h1.8L7 5h-1.9l12 14Z"/></svg></span>
+        <span class="pill__name">X<span class="pill__id">@care_fle</span></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <svg class="footer__wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,30 C60,10 100,50 160,30 C220,10 260,50 320,30 C350,20 380,25 400,30 L400,0 L0,0 Z" fill="#eef6f8"/>
+  </svg>
+  <svg class="footer__leaf footer__leaf--l" viewBox="0 0 40 60" aria-hidden="true">
+    <path d="M20,58 L20,10" fill="none" stroke="#3196aa" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20,34 C4,34 0,18 4,4 C20,4 26,20 20,34 Z" fill="none" stroke="#3196aa" stroke-width="1.8"/>
+  </svg>
+  <svg class="footer__leaf footer__leaf--r" viewBox="0 0 40 60" aria-hidden="true">
+    <path d="M20,58 L20,10" fill="none" stroke="#3196aa" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20,34 C4,34 0,18 4,4 C20,4 26,20 20,34 Z" fill="none" stroke="#3196aa" stroke-width="1.8"/>
+  </svg>
+  <p class="footer__brand">CAREFLE / Career Reflection</p>
+  <p class="footer__tag">働く軸を、育てよう。</p>
+  <p class="footer__org">運営：株式会社キャリアパートナー</p>
+</footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.fade');
+  function showAll(){ els.forEach(function(el){ el.classList.add('is-in'); }); }
+  if(!('IntersectionObserver' in window)){ showAll(); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+    });
+  }, {threshold:.12});
+  els.forEach(function(el){ io.observe(el); });
+  // 保険：何らかの理由でIntersectionObserverが発火しない環境
+  // （一部アプリ内ブラウザ／プリレンダー等）でも、内容が消えたままにならないようにする
+  setTimeout(showAll, 1200);
+})();
+</script>
+</body>
+</html>
